@@ -3,10 +3,8 @@
 import { use, useState, type ReactNode } from "react";
 import { browser } from "react-dom";
 import { defaultFields, type Clause, type NdaFields, type Party } from "@/lib/nda";
+import { inputClass } from "@/lib/styles";
 import { NdaPreview } from "./NdaPreview";
-
-const inputClass =
-  "w-full rounded-md border border-zinc-300 bg-white px-3 py-2 text-sm focus:border-[#209dd7] focus:outline-none focus:ring-1 focus:ring-[#209dd7]";
 
 function Field({ label, children }: { label: string; children: ReactNode }) {
   return (
