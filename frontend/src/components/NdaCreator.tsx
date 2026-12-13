@@ -203,19 +203,23 @@ export function NdaCreator({ termsTitle, clauses }: { termsTitle: string; clause
           </section>
         ))}
 
-        <button
-          type="button"
-          onClick={download}
-          disabled={downloading}
-          className="w-full rounded-md bg-[#753991] px-4 py-3 font-semibold text-white hover:bg-[#5f2e76] disabled:opacity-60"
-        >
-          {downloading ? "Preparing PDF..." : "Download PDF"}
-        </button>
-        {downloadError && (
-          <p role="alert" className="text-sm text-red-700">
-            The PDF could not be created. Please try again.
-          </p>
-        )}
+        {/* Pinned to the bottom of the screen: the form is long enough that the button was
+            otherwise far below the fold and easy to miss. */}
+        <div className="sticky bottom-0 space-y-2 border-t border-zinc-200 bg-[#f4f4f5] py-4">
+          <button
+            type="button"
+            onClick={download}
+            disabled={downloading}
+            className="w-full rounded-md bg-[#753991] px-4 py-3 font-semibold text-white hover:bg-[#5f2e76] disabled:opacity-60"
+          >
+            {downloading ? "Preparing PDF..." : "Download PDF"}
+          </button>
+          {downloadError && (
+            <p role="alert" className="text-sm text-red-700">
+              The PDF could not be created. Please try again.
+            </p>
+          )}
+        </div>
       </form>
 
       <div className="lg:sticky lg:top-6 lg:max-h-[calc(100vh-3rem)] lg:overflow-y-auto">

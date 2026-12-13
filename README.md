@@ -18,7 +18,7 @@ Sign-in is a placeholder for now: any name and email are accepted and kept only 
 
 ## Development
 
-- `frontend/`: Next.js, exported as static files (`npm run build` writes `frontend/out`). Tests: `npm test`, lint: `npm run lint`.
+- `frontend/`: Next.js, exported as static files (`npm run build` writes `frontend/out`). Tests: `npm test`, browser tests: `npm run test:e2e` (first run `npx playwright install chromium`; set `E2E_BASE_URL=http://localhost:8000` to test the running container), lint: `npm run lint`.
 - `backend/`: FastAPI (uv project) serving `/api/*` and the frontend build. Tests: `uv run pytest`, lint: `uv run ruff check .`, types: `uv run mypy app tests`. Run locally with `uv run uvicorn app.main:app --reload` after building the frontend.
 
 ## License

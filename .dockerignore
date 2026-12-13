@@ -9,3 +9,5 @@ frontend/out
 backend/.venv
 backend/data
 scripts
+frontend/test-results
+frontend/playwright-report
