@@ -1,0 +1,13 @@
+.git
+.env
+.env.*
+.claude
+**/node_modules
+**/__pycache__
+frontend/.next
+frontend/out
+backend/.venv
+backend/data
+scripts
+frontend/test-results
+frontend/playwright-report

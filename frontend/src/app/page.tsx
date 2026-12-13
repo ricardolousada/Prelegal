@@ -1,27 +1,19 @@
-import { readFileSync } from "node:fs";
-import path from "node:path";
-import { Suspense } from "react";
-import { NdaCreator } from "@/components/NdaCreator";
-import { parseStandardTerms } from "@/lib/nda";
+import type { JSX } from "react";
+import { LoginForm } from "@/components/LoginForm";
+import { Wordmark } from "@/components/Wordmark";
 
-// The Standard Terms come from the shared templates dataset at the repository root.
-const { title, clauses } = parseStandardTerms(
-  readFileSync(path.join(process.cwd(), "..", "templates", "Mutual-NDA.md"), "utf-8"),
-);
-
-export default function Home() {
+export default function LoginPage(): JSX.Element {
   return (
-    <main className="mx-auto w-full max-w-7xl flex-1 px-6 py-10">
-      <header className="mb-8">
-        <h1 className="text-3xl font-bold text-[#032147]">Mutual NDA Creator</h1>
-        <p className="mt-2 text-[#888888]">
-          Fill in the key details. The agreement on the right updates as you type, and you can
-          download it as a PDF.
+    <main className="flex flex-1 items-center justify-center px-6 py-16">
+      <div className="w-full max-w-sm rounded-lg border border-zinc-200 bg-white p-8 shadow-sm">
+        <h1 className="text-2xl">
+          <Wordmark />
+        </h1>
+        <p className="mt-2 mb-6 text-sm text-[#888888]">
+          Sign in to draft legal agreements from standard templates.
         </p>
-      </header>
-      <Suspense fallback={<p className="text-[#888888]">Loading the form...</p>}>
-        <NdaCreator termsTitle={title} clauses={clauses} />
-      </Suspense>
+        <LoginForm />
+      </div>
     </main>
   );
 }
