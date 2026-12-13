@@ -25,11 +25,11 @@ export default function AppHome(): JSX.Element {
         <header className="mb-8">
           <h1 className="text-3xl font-bold text-[#032147]">Mutual NDA Creator</h1>
           <p className="mt-2 text-[#888888]">
-            Fill in the key details. The agreement on the right updates as you type, and you can
-            download it as a PDF.
+            Chat with the assistant about your agreement. It fills in the details, the agreement
+            updates as you go, and you can download it as a PDF.
           </p>
         </header>
-        <Suspense fallback={<p className="text-[#888888]">Loading the form...</p>}>
+        <Suspense fallback={<p className="text-[#888888]">Loading the assistant...</p>}>
           <NdaCreator termsTitle={title} clauses={clauses} />
         </Suspense>
       </main>

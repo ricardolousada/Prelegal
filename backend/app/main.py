@@ -5,11 +5,12 @@ from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
 from app.config import Settings, get_settings
 from app.db import reset_database
-from app.routers import health
+from app.routers import chat, health
 
 logger = logging.getLogger(__name__)
 
@@ -24,7 +25,15 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     app = FastAPI(title="Prelegal", lifespan=lifespan)
     app.state.settings = resolved_settings
+    if resolved_settings.cors_origins:
+        app.add_middleware(
+            CORSMiddleware,
+            allow_origins=list(resolved_settings.cors_origins),
+            allow_methods=["*"],
+            allow_headers=["*"],
+        )
     app.include_router(health.router)
+    app.include_router(chat.router)
 
     # Without this, unknown /api paths would fall through to the static mount and return HTML.
     @app.api_route(
